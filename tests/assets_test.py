@@ -9,9 +9,12 @@ class Assets(unittest.TestCase):
     def test_sakura(self):
         with Image.open(ROOT/'assets/sakura-ascii.webp') as im:
             self.assertEqual(im.size,(2880,1920));self.assertEqual(im.mode,'RGB');r,g,b=im.split();self.assertNotEqual(r.tobytes(),g.tobytes())
-    def test_waves(self):
-        with Image.open(ROOT/'assets/waves.webp') as im:
-            self.assertEqual(im.size,(1152,728));self.assertEqual(im.n_frames,64);self.assertEqual(im.info['loop'],0);im.seek(0);first=im.convert('RGB').tobytes();im.seek(32);self.assertNotEqual(first,im.convert('RGB').tobytes())
+    def test_static_background(self):
+        css=(ROOT/'theme.css').read_text();self.assertIn('sakura-ascii.webp',css);self.assertNotIn('waves.webp',css)
+    def test_existing_banner_overlays(self):
+        for n in build.BANNERS:
+            with Image.open(ROOT/f'assets/banner-{n}.webp') as base, Image.open(ROOT/f'assets/banner-{n}-ascii.webp') as art:
+                self.assertEqual(base.size,art.size);self.assertEqual(art.mode,'RGBA');self.assertEqual(art.getchannel('A').getextrema(),(0,255))
     def test_transparent_colored_ascii(self):
         im=Image.new('RGB',(120,80),(210,75,20));art=build.ascii_image(im,cols=20,colored=True);self.assertEqual(art.mode,'RGBA');self.assertEqual(art.getchannel('A').getextrema(),(0,255));self.assertTrue(any(r>g>b for r,g,b,a in art.get_flattened_data() if a>0))
     def test_complete_remote_builder_mock(self):
@@ -21,8 +24,10 @@ class Assets(unittest.TestCase):
             with patch.object(build,'ROOT',root),patch.object(build,'ASSETS',assets),patch.object(build,'get',side_effect=lambda url:gif if 'giphy' in url else png):
                 self.assertEqual(build.build_remote(),[]);build.emit('https://example.invalid/assets');css=(root/'theme.css').read_text();self.assertNotIn('@@',css)
                 for s in build.BANNERS:
-                    with Image.open(assets/f'banner-{s}.webp') as original,Image.open(assets/f'banner-{s}-ascii.webp') as overlay:
-                        self.assertEqual(original.size,overlay.size);self.assertEqual(overlay.mode,'RGBA');self.assertEqual(overlay.getchannel('A').getextrema()[0],0);self.assertIn(f'https://example.invalid/assets/banner-{s}-ascii.webp',css)
+                    with Image.open(assets/f'banner-{s}.webp') as original:
+                        self.assertEqual(original.size,(120,80));self.assertEqual(original.mode,'RGB');self.assertIn(f'https://example.invalid/assets/banner-{s}.webp',css)
+                    with Image.open(assets/f'banner-{s}-ascii.webp') as art:
+                        self.assertEqual(art.size,(120,80));self.assertEqual(art.mode,'RGBA');self.assertIn(f'banner-{s}-ascii.webp',css)
                 for name in ['avatar','hover']:
                     with Image.open(assets/f'{name}.gif') as im:self.assertEqual(im.n_frames,2)
                     self.assertTrue((assets/f'{name}-still.webp').is_file())

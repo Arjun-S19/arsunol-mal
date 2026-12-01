@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate real glyph-based ASCII assets and emit a deployable stylesheet."""
-import argparse, io, math, urllib.request, re
+import argparse, io, urllib.request
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 import numpy as np
@@ -45,27 +45,6 @@ def ascii_image(im, cols=300, cell=(8,12), colored=False):
             draw.text((x*cw,y*ch-1),c,font=f,fill=color)
     return canvas
 
-def waves():
-    # Four periodic fields inspired by the portfolio renderer, deterministic seamless loop.
-    cols,rows,cw,ch=144,52,8,14; f=font(12)
-    yy,xx=np.mgrid[0:rows,0:cols]; x=xx/cols;y=yy/rows
-    frames=[]; n=64
-    glyphs=[]
-    for c in RAMP:
-        im=Image.new('L',(cw,ch)); ImageDraw.Draw(im).text((0,0),c,font=f,fill=255);glyphs.append(np.asarray(im))
-    glyphs=np.array(glyphs)
-    for k in range(n):
-        t=2*math.pi*k/n; v=.2*np.sin((x-.7*y)*2*math.pi+t)
-        prev=None
-        for a,fx,phase,speed in [(0.9,1.02,.2,1),(.78,1.5,1.1,-1),(.66,.85,2.5,2),(.54,1.25,4.5,-2)]:
-            h=np.sin((x*fx+y*.5)*2*math.pi+phase+speed*t)
-            gain=a if prev is None else a*(.65+.35*np.maximum(0,1-abs(h-prev)))
-            v+=gain*h;prev=h
-        idx=np.clip(((v+3)/6*len(RAMP)).astype(int),0,len(RAMP)-1)
-        pixels=glyphs[idx].transpose(0,2,1,3).reshape(rows*ch,cols*cw)
-        frames.append(Image.fromarray((2+pixels.astype(np.float32)*.125).astype('uint8'),'L').convert('RGB'))
-    frames[0].save(ASSETS/'waves.webp',save_all=True,append_images=frames[1:],duration=80,loop=0,quality=48,method=3)
-
 def get(url):
     req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; ArsunolTheme/1.0)'})
     with urllib.request.urlopen(req,timeout=30) as r:return r.read()
@@ -75,9 +54,9 @@ def build_remote():
     for status,url in BANNERS.items():
         try:
             im=ImageOps.exif_transpose(Image.open(io.BytesIO(get(url)))).convert('RGB')
-            # Same original coordinate system: both layers use matching CSS cover scaling.
             im.thumbnail((2400,1600)); im.save(ASSETS/f'banner-{status}.webp',quality=93)
-            ascii_image(im,cols=min(300,max(8,im.width//6)),colored=True).resize(im.size,Image.Resampling.LANCZOS).save(ASSETS/f'banner-{status}-ascii.webp',lossless=True)
+            art=ascii_image(im,cols=max(2,round(im.width/8)),colored=True)
+            art.resize(im.size,Image.Resampling.LANCZOS).save(ASSETS/f'banner-{status}-ascii.webp',lossless=True)
             print('banner',status,im.size)
         except Exception as e: failures.append(f'banner {status}: {e}')
     for name,url in [('avatar',AVATAR),('hover',HOVER)]:
@@ -95,8 +74,8 @@ def emit(base):
     for s,url in BANNERS.items():
         orig=f'{base}/banner-{s}.webp' if (ASSETS/f'banner-{s}.webp').exists() else url
         css=css.replace(f'@@BANNER_{s}@@',orig)
-        if not (ASSETS/f'banner-{s}-ascii.webp').exists():
-            css=css.replace(f"url('{base}/banner-{s}-ascii.webp')",'none')
+        overlay=f"url('{base}/banner-{s}-ascii.webp')" if (ASSETS/f'banner-{s}-ascii.webp').exists() and (ASSETS/f'banner-{s}.webp').exists() else 'none'
+        css=css.replace(f'@@ASCII_{s}@@',overlay)
     for name,url in [('AVATAR',AVATAR),('HOVER',HOVER)]:
         css=css.replace(f'@@{name}@@',f'{base}/{name.lower()}.gif' if (ASSETS/f'{name.lower()}.gif').exists() else url)
     if not (ASSETS/'avatar-still.webp').exists():
@@ -106,6 +85,6 @@ def emit(base):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--asset-base',default='assets');p.add_argument('--offline',action='store_true');p.add_argument('--skip-waves',action='store_true');a=p.parse_args()
     ascii_image(Image.open(ASSETS/'sakura-source.webp'),cols=360,cell=(8,12)).save(ASSETS/'sakura-ascii.webp',lossless=True)
-    if not a.skip_waves or not (ASSETS/'waves.webp').exists():waves()
+    # Legacy --skip-waves is accepted for compatibility; waves are no longer generated.
     failures=[] if a.offline else build_remote();emit(a.asset_base)
     if failures: raise SystemExit(1)

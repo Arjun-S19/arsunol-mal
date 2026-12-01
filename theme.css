@@ -3,10 +3,10 @@
   --bg:#020202;--fg:#f2f2f2;--muted:#a0a0a0;--dim:#858585;--stroke:#242424;
   --mono:'Apercu Mono Pro',ui-monospace,Menlo,Consolas,'Courier New',monospace;
   --panel:rgba(8,8,8,.90);--nav-h:48px;--avatar-size:68px;--banner-height:clamp(160px,19vw,260px);
-  --waves:url('https://arjun-s19.github.io/arsunol-mal/assets/waves.webp');--fallback:url('https://arjun-s19.github.io/arsunol-mal/assets/sakura-ascii.webp');
+  --fallback:url('https://arjun-s19.github.io/arsunol-mal/assets/sakura-ascii.webp');
   --avatar:url('https://arjun-s19.github.io/arsunol-mal/assets/avatar.gif');--hover-gif:url('https://arjun-s19.github.io/arsunol-mal/assets/hover.gif');--avatar-still:url('https://arjun-s19.github.io/arsunol-mal/assets/avatar-still.webp');
-  --banner:url('https://arjun-s19.github.io/arsunol-mal/assets/banner-7.webp');--banner-ascii:url('https://arjun-s19.github.io/arsunol-mal/assets/banner-7-ascii.webp');
-  --ascii-alpha:.40;--hover-alpha:.13;
+  --banner:url('https://arjun-s19.github.io/arsunol-mal/assets/banner-7.webp');--banner-ascii:url('https://arjun-s19.github.io/arsunol-mal/assets/banner-7-ascii.webp');--ascii-alpha:.40;
+  --hover-alpha:.13;
 }
 body[data-query*='status":1']{--banner:url('https://arjun-s19.github.io/arsunol-mal/assets/banner-1.webp');--banner-ascii:url('https://arjun-s19.github.io/arsunol-mal/assets/banner-1-ascii.webp')}
 body[data-query*='status":2']{--banner:url('https://arjun-s19.github.io/arsunol-mal/assets/banner-2.webp');--banner-ascii:url('https://arjun-s19.github.io/arsunol-mal/assets/banner-2-ascii.webp')}
@@ -15,7 +15,7 @@ body[data-query*='status":4']{--banner:url('https://arjun-s19.github.io/arsunol-
 body[data-query*='status":6']{--banner:url('https://arjun-s19.github.io/arsunol-mal/assets/banner-6.webp');--banner-ascii:url('https://arjun-s19.github.io/arsunol-mal/assets/banner-6-ascii.webp')}
 html{background:var(--bg);scrollbar-color:#444 #080808;scrollbar-width:thin}
 body.ownlist{margin:0!important;padding:calc(var(--nav-h) + 16px) 0 0!important;min-width:0!important;min-height:100vh;background:var(--bg)!important;color:var(--fg)!important;font:13px/1.5 var(--mono)!important;text-transform:none;isolation:isolate}
-body.ownlist::before{content:'';position:fixed;inset:0;z-index:-2;background:var(--waves) center/cover no-repeat,var(--fallback) center/cover no-repeat,#020202;pointer-events:none}
+body.ownlist::before{content:'';position:fixed;inset:0;z-index:-2;background:var(--fallback) center/cover no-repeat,#020202;pointer-events:none}
 body.ownlist::after{content:'';position:fixed;inset:0;z-index:-1;background:rgba(0,0,0,.30);pointer-events:none}
 body.ownlist *,body.ownlist *::before,body.ownlist *::after{box-sizing:border-box}
 body.ownlist a{color:var(--fg);text-decoration:none}
@@ -39,8 +39,8 @@ body.ownlist #list-container{width:calc(100% - 112px)!important;max-width:1460px
 body.ownlist .cover-block{display:block!important;position:relative!important;width:100%!important;height:var(--banner-height)!important;margin:0 0 12px!important;background:var(--banner) center/cover no-repeat,#111;border:1px solid #292929;border-radius:7px;overflow:hidden;isolation:isolate}
 body.ownlist #cover-image-container{display:block!important;width:100%!important;height:100%!important;position:relative!important;background:none!important;margin:0!important;z-index:1}
 body.ownlist #cover-image{display:none!important}
-body.ownlist .cover-block::before{content:'';position:absolute;inset:0;background:var(--banner-ascii) center/cover no-repeat;opacity:var(--ascii-alpha);pointer-events:none;z-index:0}
-body.ownlist .cover-block::after{content:"arsunol's anime list";position:absolute;inset:auto 0 0;padding:24px 20px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#f2f2f2;font:400 clamp(23px,3vw,43px)/1.1 var(--mono);text-shadow:0 2px 10px #000;pointer-events:none;z-index:2}
+body.ownlist .cover-block::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;background:var(--banner-ascii) center/cover no-repeat!important;opacity:var(--ascii-alpha)!important;filter:brightness(1.6) contrast(1.12) drop-shadow(0 0 1px #000);pointer-events:none!important;z-index:2!important}
+body.ownlist .cover-block::after{content:"arsunol's anime list";position:absolute;inset:auto 0 0;padding:24px 20px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#f2f2f2;font:400 clamp(23px,3vw,43px)/1.1 var(--mono);text-shadow:0 2px 10px #000;pointer-events:none;z-index:3}
 body.ownlist.manga .cover-block::after,body[data-work='manga'] .cover-block::after{content:"arsunol's manga list"}
 body.ownlist .btn-list-setting{position:absolute!important;top:9px!important;right:9px!important;left:auto!important;bottom:auto!important;width:auto!important;height:auto!important;padding:5px 8px!important;background:#080808d9!important;color:#eee!important;border:1px solid #333!important;border-radius:4px;text-transform:lowercase;opacity:0;z-index:5}
 body.ownlist .cover-block:hover .btn-list-setting,body.ownlist .btn-list-setting:focus{opacity:1}
@@ -75,8 +75,8 @@ body.ownlist .list-table .list-table-header>.header-title{font-size:10px!importa
 body.ownlist .list-table .list-table-header>.header-title a{color:#aaa!important;font:inherit!important;text-transform:lowercase}
 body.ownlist .list-table .list-table-data>.data.image{display:block!important;grid-column:1;grid-row:1/4;align-self:center;z-index:4}
 body.ownlist .list-table-data>.data.image a{display:block!important;width:100%;height:auto;position:relative;overflow:visible!important}
-body.ownlist .list-table-data>.data.image img{display:block;width:58px!important;height:82px!important;object-fit:cover!important;border:1px solid #363636!important;border-radius:3px!important;filter:grayscale(1);transition:filter .2s,transform .2s;transform-origin:left center;position:relative}
-@media(hover:hover) and (pointer:fine){body.ownlist .list-table-data>.data.image a:hover img,body.ownlist .list-table-data>.data.image a:focus img{filter:grayscale(0);transform:scale(2.45);z-index:90;box-shadow:0 8px 35px #000c}body.ownlist .list-item:hover{position:relative;z-index:5}}
+body.ownlist .list-table-data>.data.image img{display:block;width:58px!important;height:82px!important;object-fit:cover!important;border:1px solid #363636!important;border-radius:3px!important;filter:none!important;transition:transform .2s;transform-origin:left center;position:relative}
+@media(hover:hover) and (pointer:fine){body.ownlist .list-table-data>.data.image a:hover img,body.ownlist .list-table-data>.data.image a:focus img{transform:scale(2.45);z-index:90;box-shadow:0 8px 35px #000c}body.ownlist .list-item:hover{position:relative;z-index:5}}
 body.ownlist .list-table .list-table-data>.data.title{display:block!important;grid-column:2;grid-row:2;text-align:left;align-self:center}
 body.ownlist .list-table-data>.data.title>a{display:block;font:500 14px/1.35 var(--mono)!important;color:#f2f2f2!important;text-transform:none;overflow-wrap:anywhere}
 body.ownlist .list-table-data>.data.title .add-edit-more{font:11px/1.4 var(--mono)!important;color:#999!important;margin:4px 0 0!important;text-transform:lowercase}
@@ -133,8 +133,6 @@ body.ownlist .list-table .list-table-header>.header-title.title{display:block!im
 body.ownlist .list-table .list-table-header>.header-title.score{display:block!important;grid-column:3;grid-row:1}
 body.ownlist .list-table .list-table-header>.header-title.progress,body.ownlist .list-table .list-table-header>.header-title.chapter{display:block!important;grid-column:4;grid-row:1}
 body.ownlist .list-table .list-table-header>.header-title.rated{display:block!important;grid-column:5;grid-row:1}
-body.ownlist .list-table .list-table-header>.header-title.genre{display:block!important;grid-column:6;grid-row:1}
-body.ownlist .list-table .list-table-header>.header-title.studio:not([tc-column='Licensors']),body.ownlist .list-table .list-table-header>.header-title.magazine{display:block!important;grid-column:7;grid-row:1}
 body.ownlist .list-table .list-table-header>.header-title.started:not([tc-column='Premiered']):not([tc-column='Aired Dates']){display:block!important;grid-column:8;grid-row:1}
 body.ownlist .list-table .list-table-header>.header-title.finished:not([tc-column='Aired Dates']){display:block!important;grid-column:8;grid-row:2}
 body.ownlist .list-table .list-table-header>.header-title.started:has(a[href*='order=14']),body.ownlist .list-table .list-table-header>.header-title.finished:has(a[href*='order=15']),body.ownlist .list-table .list-table-header>.header-title.started:has(a[href*='/season']){display:none!important}
@@ -146,10 +144,11 @@ body[data-work='manga'] .list-table .list-table-data>.data.volume,body.ownlist.m
 body[data-work='manga'] .list-table .list-table-header>.header-title.volume,body.ownlist.manga .list-table .list-table-header>.header-title.volume{display:block!important;grid-column:5;grid-row:1}
 /* More stays controlled by MAL inline visibility. */
 body.ownlist .list-table .more-info{width:100%;background:#080808f5!important;color:#bbb!important}
-body.ownlist .list-table .more-info:not([style*='display: none']):not([style*='display:none']){display:block}
+body.ownlist .list-table .more-info{display:none!important;border:0!important;margin:0!important;padding:0!important}
+body.ownlist .list-table .more-info:is([style*='display: block'],[style*='display:block'],[style*='display: table-row'],[style*='display:table-row'],[style*='display: table'],[style*='display:table']):not([hidden]){display:block!important}
 body.ownlist .more-info .more-content{display:block;width:100%;padding:12px!important;border:1px solid #333!important;border-radius:5px;color:#bbb!important;background:none!important}
 body.ownlist .more-info td,body.ownlist .more-info table{color:#bbb!important;background:none!important;border:0!important;font:12px/1.6 var(--mono)!important}
-body.ownlist #advanced-options{width:min(740px,94vw)!important;max-width:94vw!important;background:#0a0a0a!important;color:#ddd!important;border:1px solid #444!important;border-radius:8px;box-shadow:0 20px 60px #000c;z-index:100!important;font:12px var(--mono)!important}
+body.ownlist #advanced-options{width:min(740px,94vw)!important;max-width:94vw!important;background:#0a0a0a!important;color:#ddd!important;border:1px solid #444!important;border-radius:8px;box-shadow:0 20px 60px #000c;z-index:1201!important;font:12px var(--mono)!important}
 body.ownlist #advanced-options .advanced-options-header,body.ownlist #advanced-options .widget-header,body.ownlist #advanced-options label,body.ownlist #advanced-options .description{color:#bbb!important;font-family:var(--mono)!important;text-transform:lowercase}
 body.ownlist #advanced-options .advanced-options-button a{background:#111!important;color:#eee!important;border:1px solid #444!important;border-radius:4px;text-transform:lowercase}
 body.ownlist #footer-block{width:100%!important;color:#999!important;background:none!important;font:10px/1.5 var(--mono)!important;text-align:center;padding:20px 12px}
@@ -181,7 +180,7 @@ body.ownlist .list-table .list-table-header>.header-title.finished:has(a[href*="
 body.ownlist .list-table .list-table-header>.header-title.studio + .header-title.studio{display:none!important}
 body.ownlist .data.tags>div>span,body.ownlist .data.genre span{max-width:100%;min-width:0;overflow-wrap:anywhere}
 body.ownlist .data.tags a:not(.edit),body.ownlist .data.genre a{max-width:100%;white-space:normal;overflow-wrap:anywhere}
-body.ownlist .list-table-data>.data.image a:focus-visible img{filter:grayscale(0)}
+
 body.ownlist .list-table .list-table-data>.data.status{align-self:stretch;height:auto!important}
 body.ownlist .data.progress .icon-add-episode,body.ownlist .data.chapter .icon-add-chapter,body.ownlist .data.volume .icon-add-volume{display:inline-block;color:#ccc!important;padding:2px 3px;line-height:1.2}
 body.ownlist .list-table-data>.data.progress input,body.ownlist .list-table-data>.data.chapter input,body.ownlist .list-table-data>.data.volume input,body.ownlist .list-table-data>.data.score select{max-width:100%!important;min-width:0}
@@ -424,3 +423,26 @@ body.ownlist .data.score .score-label::before,body.ownlist .data.score .score-la
 /* Plain-text producer values (when MAL has no link) remain legible. */
 body.ownlist .list-table .list-table-data>:is(.data.studio,.data.magazine):not(:has(a)){font-size:10px!important}
 body.ownlist :is(.data.studio,.data.magazine) span:not(:has(a)){font-size:10px!important}
+
+/* v5: native MAL layout compatibility and static artwork. */
+body.ownlist .cover-block::after,body.ownlist:is(.manga,[data-work='manga']) .cover-block::after{text-align:left!important}
+body.ownlist .list-table .list-table-data>.data.status{border:0!important}
+body.ownlist .list-table .list-table-data>.data.status:is(.watching,.reading){background:#2db039!important}
+body.ownlist .list-table .list-table-data>.data.status.completed{background:#477fe1!important}
+body.ownlist .list-table .list-table-data>.data.status.onhold{background:#f1c83e!important}
+body.ownlist .list-table .list-table-data>.data.status.dropped{background:#dc4545!important;border:0!important}
+body.ownlist .list-table .list-table-data>.data.status:is(.plantowatch,.plantoread){background:#888!important}
+body.ownlist .list-table .list-table-data>.data.title>a{display:block!important;float:none!important;max-width:100%;clear:none!important}
+body.ownlist .list-table .list-table-data>.data.title .add-edit-more{display:block!important;float:none!important;clear:both!important;position:static!important;width:auto!important;text-align:left!important;margin:4px 0 0!important}
+body.ownlist .list-table .list-table-header>.header-title:is(.genre,.studio,.magazine,.licensor){display:none!important}
+body.ownlist #show-stats-button :is(i,svg,.fa,.fa-solid,.malicon){display:none!important}
+/* MAL's backdrop uses z-index 1100; the dialog must paint and receive input above it. */
+body.ownlist #advanced-options{right:auto!important;z-index:1201!important;pointer-events:auto!important;text-align:left!important}
+body.ownlist #advanced-options #fancybox-close{position:absolute!important;top:8px!important;right:8px!important;z-index:1;cursor:pointer}
+@media(min-width:901px){
+ body.ownlist .status-menu .search-container{align-items:center!important;justify-content:flex-start!important;top:calc(var(--nav-h) + 16px + var(--banner-height) + 12px + 5px)!important;min-height:28px!important;padding:0!important;line-height:1!important}
+ body.ownlist .status-menu .search-container #search-box{display:flex!important;align-items:center!important;height:28px!important;min-height:0!important;margin:0!important;padding:0!important;transition:none!important;vertical-align:middle!important}
+ body.ownlist .status-menu .search-container #search-box input{display:block!important;margin:0!important;height:28px!important;line-height:normal!important;outline:none!important;box-shadow:none!important}
+ body.ownlist .status-menu .search-container #search-box input:focus-visible{outline:none!important;box-shadow:inset 0 -1px 0 #777!important}
+ body.ownlist .status-menu .search-container #search-button{display:flex!important;align-items:center!important;justify-content:center!important;height:28px!important;line-height:1!important;margin:0!important}
+}
