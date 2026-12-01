@@ -2,7 +2,7 @@ name: MAL UI regression
 on: [push, pull_request, workflow_dispatch]
 jobs:
   browser-regression:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
