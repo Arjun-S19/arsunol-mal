@@ -1,0 +1,13 @@
+{
+  "name": "arsunol-mal-theme",
+  "private": true,
+  "scripts": {
+    "test": "python tests/run.py",
+    "test:assets": "python tests/assets_test.py",
+    "audit": "lighthouse http://localhost:8000/preview/ --output=json --output-path=tests/results/lighthouse.json --chrome-flags=\"--headless\""
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.3",
+    "lighthouse": "^12.8.2"
+  }
+}

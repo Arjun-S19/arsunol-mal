@@ -1,0 +1,24 @@
+name: MAL UI regression
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  browser-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements-test.txt
+      - run: python -m playwright install --with-deps chromium firefox webkit
+      - run: npm install --no-audit --no-fund
+      - run: python -c 'import build; build.emit("assets")'
+      - run: python tests/assets_test.py
+      - run: python tests/run.py --require-all
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: UI-regression-results
+          path: tests/results/
