@@ -8,12 +8,12 @@ import build
 class Assets(unittest.TestCase):
     def test_sakura(self):
         with Image.open(ROOT/'assets/sakura-ascii.webp') as im:
-            self.assertEqual(im.size,(2880,1920));self.assertEqual(im.mode,'RGB');r,g,b=im.split();self.assertEqual(r.tobytes(),g.tobytes());self.assertEqual(g.tobytes(),b.tobytes())
+            self.assertEqual(im.size,(2880,1920));self.assertEqual(im.mode,'RGB');r,g,b=im.split();self.assertNotEqual(r.tobytes(),g.tobytes())
     def test_waves(self):
         with Image.open(ROOT/'assets/waves.webp') as im:
             self.assertEqual(im.size,(1152,728));self.assertEqual(im.n_frames,64);self.assertEqual(im.info['loop'],0);im.seek(0);first=im.convert('RGB').tobytes();im.seek(32);self.assertNotEqual(first,im.convert('RGB').tobytes())
     def test_transparent_colored_ascii(self):
-        im=Image.new('RGB',(120,80),(210,75,20));art=build.ascii_image(im,cols=20,colored=True);self.assertEqual(art.mode,'RGBA');self.assertEqual(art.getchannel('A').getextrema(),(0,255));self.assertTrue(any(r>g>b for r,g,b,a in art.getdata() if a>0))
+        im=Image.new('RGB',(120,80),(210,75,20));art=build.ascii_image(im,cols=20,colored=True);self.assertEqual(art.mode,'RGBA');self.assertEqual(art.getchannel('A').getextrema(),(0,255));self.assertTrue(any(r>g>b for r,g,b,a in art.get_flattened_data() if a>0))
     def test_complete_remote_builder_mock(self):
         source=Image.new('RGB',(120,80),(210,75,20));buf=io.BytesIO();source.save(buf,format='PNG');png=buf.getvalue();buf=io.BytesIO();source.save(buf,format='GIF',save_all=True,append_images=[Image.new('RGB',(120,80),'blue')],duration=80,loop=0);gif=buf.getvalue()
         with tempfile.TemporaryDirectory() as d:
